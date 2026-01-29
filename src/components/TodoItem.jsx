@@ -1,10 +1,12 @@
 import "./TodoItem.css"
 
-import { memo } from "react"
+import { memo, useContext } from "react"
+import { TodoDispatchContext } from "../App"
 
 
+const TodoItem = ({id, isDone, content, date}) => {
 
-const TodoItem = ({id, isDone, content, date, onUpdate, onDelete}) => {
+    const { onUpdate, onDelete} = useContext(TodoDispatchContext);
 
     const onChangeCheckbox = () => {
         onUpdate(id);
